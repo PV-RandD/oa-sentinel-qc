@@ -1,0 +1,10 @@
+# No trailing slash: WSL may expose this as a Windows reparse-point/symlink
+# instead of a normal directory, and Git must ignore both representations.
+node_modules
+playwright-report/
+test-results/
+evidence/
+.qc/
+qc-demo-videos/
+e2e/.auth/
+e2e/.env.e2e

@@ -1,0 +1,48 @@
+{
+  "schema": "qc.config/v1",
+  "project": "oa-sentinel-qc",
+  "specSource": {
+    "type": "notion",
+    "title": "Security Champions Program",
+    "url": "https://app.notion.com/p/382213bd956a80b79d27f8d9bdbcc26d"
+  },
+  "sourceCode": "../oa-sentinel",
+  "target": "https://sentinel.openassets.to/",
+  "artifactStore": ".qc",
+  "tiers": [
+    {
+      "id": "public-smoke",
+      "runner": "playwright",
+      "runClass": "ui-smoke",
+      "command": "npm run test:smoke",
+      "reason": "Unauthenticated availability, health, Google SSO configuration, and sign-in gate."
+    },
+    {
+      "id": "authenticated",
+      "runner": "playwright + captured Google session",
+      "runClass": "ui-e2e",
+      "command": "npm run test:authenticated",
+      "reason": "Read-only product coverage using the operator's roster-gated OpenAssets Google identity."
+    },
+    {
+      "id": "recorded-demo",
+      "runner": "playwright video",
+      "runClass": "ui-demo",
+      "command": "npm run demo:record",
+      "reason": "One continuous, presentation-paced video covering the learner and admin experiences."
+    }
+  ],
+  "secrets": [
+    {
+      "key": "Google session",
+      "file": "e2e/.auth/google-storage-state.json",
+      "neededBy": "authenticated, recorded-demo",
+      "hint": "Created interactively by npm run auth:google; never committed."
+    }
+  ],
+  "scope": {
+    "included": ["Google SSO", "learner portal", "admin dashboards", "P0-P5 read-only surfaces"],
+    "excluded": ["feedback widget", "state-changing admin actions", "exam submissions", "live phishing sends"]
+  },
+  "runEvidence": ".qc/qc-run.json"
+}

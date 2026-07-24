@@ -1,0 +1,28 @@
+{
+  "name": "oa-sentinel-qc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Black-box Playwright QC and recorded product tour for OpenAssets Sentinel.",
+  "type": "module",
+  "scripts": {
+    "auth:google": "tsx scripts/capture-google-auth.ts",
+    "auth:check": "tsx scripts/check-auth.ts",
+    "test:smoke": "playwright test --project=public-smoke",
+    "test:authenticated": "playwright test --project=authenticated",
+    "test:e2e": "playwright test",
+    "demo:record": "playwright test e2e/demo/sentinel-tour.spec.ts --project=recorded-demo",
+    "demo:quiz": "playwright test e2e/demo/quiz-lifecycle-tour.spec.ts --project=recorded-demo",
+    "demo:quiz:render": "tsx scripts/render-quiz-demo-video.ts",
+    "demo:quiz:full": "npm run demo:quiz && npm run demo:quiz:render",
+    "cleanup:quiz-fixtures": "tsx scripts/archive-quiz-fixtures.ts",
+    "qc:full": "tsx scripts/run-all.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^17.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "^5.6.0"
+  }
+}
